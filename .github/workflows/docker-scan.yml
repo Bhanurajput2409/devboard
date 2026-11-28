@@ -15,7 +15,7 @@ jobs:
 
        # 1. Lint Dockerfile using Hadolint
       - name: ${{ matrix.folders }} - Lint Dockerfile
-        uses: hadolint/hadolint-action@v0.36.0
+        uses: hadolint/hadolint-action@v3.5.0
         with:
           dockerfile: Dockerfile
           format: sarif
@@ -34,7 +34,7 @@ jobs:
 
       # 3. Scan image vulnerabilities using Trivy
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           image-ref: 'local-scan-image:${{ github.sha }}'
           format: 'sarif'
