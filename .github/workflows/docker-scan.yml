@@ -32,13 +32,13 @@ jobs:
 
       # 2. Build local image for scanning
       - name: Build Docker image
-        run: docker build -t local-scan-image:${{ github.sha }} .
+        run: docker build -t devboard/${{ matrix.folders }}:${{ github.sha }} ${{ matrix.folders }}
 
       # 3. Scan image vulnerabilities using Trivy
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: 'local-scan-image:${{ github.sha }}'
+          image-ref: 'devboard/${{ matrix.folders }}:${{ github.sha }}'
           format: 'sarif'
           output: 'trivy-results.sarif'
           severity: 'CRITICAL,HIGH'
