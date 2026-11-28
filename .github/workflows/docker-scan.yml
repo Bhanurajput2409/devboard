@@ -17,7 +17,7 @@ jobs:
       - name: ${{ matrix.folders }} - Lint Dockerfile
         uses: hadolint/hadolint-action@v3.5.0
         with:
-          dockerfile: Dockerfile
+          dockerfile: ${{ matrix.folders }}/Dockerfile
           format: sarif
           output-file: hadolint-results.sarif
           failure-threshold: error
