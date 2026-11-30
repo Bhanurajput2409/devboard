@@ -1,0 +1,35 @@
+name: Code Tests
+on:
+  workflow_call:
+
+jobs:
+  code-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ./frontend
+
+      - name: Run test suite
+        run: npm test
+        working-directory: ./frontend
+
+      - name: setup Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: '1.21'
+
+      - name: Run Go tests
+        run: go test ./...
+        working-directory: ./backend
+
+      
