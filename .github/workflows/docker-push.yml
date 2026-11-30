@@ -1,0 +1,26 @@
+name: Docker Push
+on:
+  workflow_call:
+
+jobs:
+  docker-push:
+    runs-on: ubuntu-latest
+    strategy:
+        fail-fast: false
+        matrix:
+            folders: ['backend','frontend', ]
+    steps:
+      - name: checout code
+        uses: actions/checkout@v7
+
+      - name: Docker Hardened Images [Login]
+        uses: docker/login-action@v4
+        with:
+          registry: dhi.io
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN}}
+
+      - name: Build and Push Docker image
+        run: |
+          docker build -t devboard/${{ matrix.folders }}:${{ github.sha }} ${{ matrix.folders }}
+          docker push devboard/${{ matrix.folders }}:${{ github.sha }}
