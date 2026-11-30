@@ -8,15 +8,19 @@ on:
 jobs:
   
 
-  code-quality:
-      uses: ./.github/workflows/code-quality.yml
-  secret-scanning:
-      uses: ./.github/workflows/secret-scanning.yml
-  dependency-scan:
-      uses: ./.github/workflows/dependency-scan.yml
-  docker-scan:
-      uses: ./.github/workflows/docker-scan.yml
-      secrets: inherit
-  SonarQube-scan:
-      uses: ./.github/workflows/sonarqube-scan.yml
-      secrets: inherit
+    code-quality:
+        uses: ./.github/workflows/code-quality.yml
+        
+    secret-scanning:
+        uses: ./.github/workflows/secret-scanning.yml
+
+    dependency-scan:
+        uses: ./.github/workflows/dependency-scan.yml
+
+    docker-scan:
+        uses: ./.github/workflows/docker-scan.yml
+        secrets: inherit
+
+    SonarQube-scan:
+        uses: ./.github/workflows/sonarqube-scan.yml
+        secrets: inherit
