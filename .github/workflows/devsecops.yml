@@ -37,5 +37,5 @@ jobs:
 
     Deploy:
         uses: ./.github/workflows/doploy.yml
-        needs: [docker -push]
+        needs: [docker-push]
         secrets: inherit
