@@ -7,7 +7,7 @@ on:
 
 jobs:
   
-
+#-------CI-------#
     code-quality:
         uses: ./.github/workflows/code-quality.yml
 
@@ -32,3 +32,10 @@ jobs:
         uses: ./.github/workflows/docker-push.yml
         secrets: inherit
         needs: [code-quality, secret-scanning, dependency-scan, docker-scan, SonarQube-scan, code-tests]
+
+#-------CD-------#
+
+    Deploy:
+        uses: ./.github/workflows/doploy.yml
+        needs: [docker -push]
+        secrets: inherit
